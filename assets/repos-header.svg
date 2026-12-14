@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="48" viewBox="0 0 880 48" role="img" aria-label="Selected repositories">
+<title>Selected repositories</title>
+<rect x="0.00" y="0.00" width="880.00" height="34.00" fill="#0f121a" stroke="#2c3040" stroke-width="1.00" rx="7.0"/>
+<text x="14.0" y="22.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.50" fill="#a9b0c2" font-weight="700" letter-spacing="1.50" xml:space="preserve">[01] SELECTED REPOSITORIES</text>
+<text x="866.0" y="22.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.00" fill="#7d8496" font-weight="700" text-anchor="end" letter-spacing="1.50" xml:space="preserve">04 VERIFIED REPOS</text>
+<line x1="233.38" y1="17.00" x2="722.13" y2="17.00" stroke="#2c3040" stroke-width="1.00"/>
+</svg>
