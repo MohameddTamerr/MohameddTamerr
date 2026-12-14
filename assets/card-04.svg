@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="152" viewBox="0 0 440 152" role="img" aria-label="handwritten-digit-recognition repository card">
+<title>handwritten-digit-recognition repository card</title>
+<rect x="8.00" y="0.00" width="432.00" height="152.00" fill="#161922" stroke="#3e4357" stroke-width="1.30" rx="8.0"/>
+<rect x="20.00" y="7.00" width="10.00" height="10.00" fill="none" stroke="#8f96a8" stroke-width="1.00" rx="1.0"/>
+<line x1="38.00" y1="12.00" x2="129.57" y2="12.00" stroke="#2c3040" stroke-width="1.00"/>
+<line x1="318.43" y1="12.00" x2="426.00" y2="12.00" stroke="#2c3040" stroke-width="1.00"/>
+<text x="224.0" y="15.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.50" fill="#98a0b2" font-weight="400" text-anchor="middle" xml:space="preserve">handwritten-digit-recognition.app</text>
+<text x="24.0" y="46.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="18.50" fill="#f4f6fc" font-weight="700" xml:space="preserve">handwritten-digit-recognition</text>
+<circle cx="407.4" cy="41.5" r="3.4" fill="#3572A5"/>
+<text x="424.0" y="45.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.00" fill="#868da0" font-weight="400" text-anchor="end" xml:space="preserve">0</text>
+<text x="24.0" y="70.0" font-family="-apple-system, 'Segoe UI', Inter, Roboto, Arial, sans-serif" font-size="13.00" fill="#9aa1b4" font-weight="400" xml:space="preserve">Interactive handwritten digit recognition web app using</text>
+<text x="24.0" y="89.0" font-family="-apple-system, 'Segoe UI', Inter, Roboto, Arial, sans-serif" font-size="13.00" fill="#9aa1b4" font-weight="400" xml:space="preserve">MNIST-trained models, with a drawing canvas, multi-digit r…</text>
+<line x1="9.00" y1="126.00" x2="439.00" y2="126.00" stroke="#2c3040" stroke-width="1.00"/>
+<text x="24.0" y="143.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.50" fill="#868da0" font-weight="400" xml:space="preserve">Python · ★ 0 · Forks 0 · OSS</text>
+</svg>
