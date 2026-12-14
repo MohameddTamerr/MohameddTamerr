@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="423" height="116" viewBox="0 0 423 116" role="img" aria-label="arabic-academic-plagiarism-detector repository card">
+<title>arabic-academic-plagiarism-detector repository card</title>
+<defs><clipPath id="card0"><rect x="0" y="0" width="415" height="116"/></clipPath></defs>
+<rect x="0.00" y="0.00" width="415.00" height="116.00" fill="#0d1219" stroke="#1b2330" stroke-width="1.00" rx="6.0"/>
+<g clip-path="url(#card0)">
+<rect x="16.00" y="14.00" width="34.00" height="26.00" fill="#14243a" stroke="#3a4560" stroke-width="1.50" rx="2.0"/>
+<rect x="32.00" y="14.00" width="2.00" height="26.00" fill="#3a4560"/>
+<rect x="16.00" y="26.00" width="34.00" height="2.00" fill="#3a4560"/>
+<rect x="20.00" y="18.00" width="6.00" height="5.00" fill="#1d4569"/>
+<rect x="38.00" y="30.00" width="7.00" height="6.00" fill="#1d4569"/>
+<text x="62.0" y="28.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15.00" fill="#e8eefc" font-weight="700" xml:space="preserve">arabic-academic-plagiarism-dete…</text>
+<text x="16.0" y="62.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.00" fill="#9aa7bd" font-weight="400" xml:space="preserve">Offline Arabic academic plagiarism detector using NLP,</text>
+<line x1="1.00" y1="88.00" x2="414.00" y2="88.00" stroke="#1b2330" stroke-width="1.00"/>
+<circle cx="20.0" cy="102.0" r="4" fill="#3572A5"/>
+<text x="30.0" y="106.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.00" fill="#6f7d95" font-weight="400" xml:space="preserve">Python</text>
+<text x="399.0" y="106.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.00" fill="#6f7d95" font-weight="400" text-anchor="end" xml:space="preserve">★ 0    ⑂ 0</text>
+</g>
+</svg>
