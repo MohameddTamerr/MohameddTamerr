@@ -380,11 +380,11 @@
 <rect x="837.00" y="165.00" width="12.00" height="12.00" fill="#1b2029" rx="2.0"/>
 <rect x="837.00" y="180.00" width="12.00" height="12.00" fill="#1b2029" rx="2.0"/>
 <rect x="852.00" y="90.00" width="12.00" height="12.00" fill="#1b2029" rx="2.0"/>
-<rect x="852.00" y="105.00" width="12.00" height="12.00" fill="#1b2029" rx="2.0"/>
+<rect x="852.00" y="105.00" width="12.00" height="12.00" fill="#4a90d9" rx="2.0"/>
 </g>
 <line x1="1.00" y1="200.00" x2="879.00" y2="200.00" stroke="#2c3040" stroke-width="1.00"/>
 <rect x="14.00" y="207.00" width="9.00" height="9.00" fill="#5ba0ff"/>
-<text x="30.0" y="215.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.00" fill="#868da0" font-weight="400" letter-spacing="0.30" xml:space="preserve">CONTRIBUTIONS · SYSTEM 7.6 · 59 IN THE LAST YEAR</text>
+<text x="30.0" y="215.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.00" fill="#868da0" font-weight="400" letter-spacing="0.30" xml:space="preserve">CONTRIBUTIONS · SYSTEM 7.6 · 53 WEEKS · LAST 12 MONTHS</text>
 <text x="758.0" y="215.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.00" fill="#868da0" font-weight="400" text-anchor="end" xml:space="preserve">LESS</text>
 <rect x="764.00" y="207.00" width="12.00" height="12.00" fill="#1b2029" rx="2.0"/>
 <rect x="779.00" y="207.00" width="12.00" height="12.00" fill="#1d3b5c" rx="2.0"/>
