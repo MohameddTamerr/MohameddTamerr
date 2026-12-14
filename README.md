@@ -20,7 +20,7 @@
 
 <img src="assets/repos.svg" alt="Selected repositories: arabic-academic-plagiarism-detector, football-analytics-platform, Hackathon-Insomnia-Rag-System, handwritten-digit-recognition" width="880" />
 
-<img src="assets/contrib.svg?v=2" alt="Contribution activity over the last 12 months, 53 weeks of real commit data" width="880" />
+<img src="assets/contrib-2026-12.svg" alt="Contribution activity over the last 12 months, 53 weeks of real commit data" width="880" />
 
 <img src="assets/footer.svg" alt="mohameddtamerr.github.io" width="880" />
 
