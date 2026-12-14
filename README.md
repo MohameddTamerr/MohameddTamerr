@@ -1,94 +1,27 @@
-<div align="center">
-
-# Hey, I'm Mohamed 👋
-
-### AI / ML Engineer × Software Engineer
-
-**I build intelligent ideas into real software.**
-
-Computer Science @ **AASTMT** · Cairo, Egypt
-
-<a href="https://mohameddtamerr.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Explore-18181B?style=for-the-badge&logo=vercel&logoColor=white"></a>
-<a href="https://www.linkedin.com/in/mohamed-t-73960b2a7/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Let's_Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-<a href="https://github.com/MohameddTamerr?tab=repositories"><img alt="Projects" src="https://img.shields.io/badge/GitHub-My_Projects-24292F?style=for-the-badge&logo=github&logoColor=white"></a>
-
-</div>
-
----
-
-### 👾 A little game before you scroll
-
-**Choose one box. Can you find the hidden 🏆?**  
-*(Click a box to reveal it. No scripts, no extra websites.)*
-
-<details>
-<summary>📦 Box 1</summary>
-<br>
-
-🧩 Nice try — just a few bugs hiding here.
-
-</details>
-
-<details>
-<summary>📦 Box 2</summary>
-<br>
-
-🏆 **You found it!** Welcome to my GitHub.
-
-</details>
-
-<details>
-<summary>📦 Box 3</summary>
-<br>
-
-☕ Coffee. The developer's secret power-up.
-
-</details>
-
----
-
-### 💻 What I'm building
-
-| Project | The idea |
-|:--|:--|
-| 📝 [Arabic Academic Plagiarism Detector](https://github.com/MohameddTamerr/arabic-academic-plagiarism-detector) | Offline Arabic document similarity and explainable matching. |
-| 🧠 [CoNLL-2003 NER Comparison](https://github.com/MohameddTamerr/conll2003-ner-comparison) | Comparing 5 NER approaches; best validation entity-level F1: **81.96%**. |
-| ⚙️ [Mini MapReduce Engine](https://github.com/MohameddTamerr/mini-mapreduce-engine) | Building and visualizing the MapReduce pipeline. |
-
-<details>
-<summary><b>🧪 Bonus round: Can you predict this Python output?</b></summary>
-
-```python
-x = [1, 2, 3]
-print(x[::-1])
-```
-
-<details>
-<summary>🔓 Reveal answer</summary>
-
-```text
-[3, 2, 1]
-```
-
-`[::-1]` reverses the list.
-
-</details>
-</details>
-
----
-
-### 🛠️ My tools
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,java,cpp,js,ts,react,nextjs,flask,docker,git&perline=6" alt="Python, PyTorch, scikit-learn, Java, C++, JavaScript, TypeScript, React, Next.js, Flask, Docker and Git" />
-</div>
-
-<br>
+<!--
+  Classic Desktop OS skin. Every value below is read from my own GitHub account, nothing is typed by hand:
+    assets/window.svg   the profile window (handle, DISK line, Repos / Stars / Followers / Primary language)
+    assets/pills.svg    site, handle, flagship repo, repository count
+    assets/repos.svg    four selected repositories: real names, descriptions, languages, stars, forks
+    assets/contrib.svg  53 weeks of real contribution data
+    assets/footer.svg   closing line
+  All five are self contained SVG: no external hosts, no scripts, the avatar is embedded as pixel blocks.
+  Numbers as of the build: 31 public repos, 0 stars, 2 followers, primary language Jupyter Notebook,
+  59 contributions in the last year. Source: api.github.com/users/MohameddTamerr,
+  api.github.com/users/MohameddTamerr/repos and github.com/users/MohameddTamerr/contributions.
+  To rebuild:  python3 build_os.py
+-->
 
 <div align="center">
 
-**Build. Break. Learn. Improve. Repeat.**
+<img src="assets/window.svg" alt="Mohamed Tamer (@mohameddtamerr) profile window: 31 repositories, 0 stars, 2 followers, primary language Jupyter Notebook" width="880" />
 
-[↗ More projects](https://github.com/MohameddTamerr?tab=repositories) · [↗ Portfolio](https://mohameddtamerr.github.io/)
+<img src="assets/pills.svg" alt="Links: mohameddtamerr.github.io, @mohameddtamerr, arabic-academic-plagiarism-detector, 31 repositories" width="880" />
+
+<img src="assets/repos.svg" alt="Selected repositories: arabic-academic-plagiarism-detector, football-analytics-platform, Hackathon-Insomnia-Rag-System, handwritten-digit-recognition" width="880" />
+
+<img src="assets/contrib.svg" alt="Contribution activity: 59 contributions in the last year" width="880" />
+
+<img src="assets/footer.svg" alt="mohameddtamerr.github.io" width="880" />
 
 </div>
