@@ -7,7 +7,7 @@
     assets/footer.svg   closing line
   All five are self contained SVG: no external hosts, no scripts, the avatar is embedded as pixel blocks.
   Numbers as of the build: 31 public repos, 0 stars, 2 followers, primary language Jupyter Notebook,
-  59 contributions in the last year. Source: api.github.com/users/MohameddTamerr,
+  53 weeks of contribution data. Source: api.github.com/users/MohameddTamerr,
   api.github.com/users/MohameddTamerr/repos and github.com/users/MohameddTamerr/contributions.
   To rebuild:  python3 build_os.py
 -->
@@ -20,7 +20,7 @@
 
 <img src="assets/repos.svg" alt="Selected repositories: arabic-academic-plagiarism-detector, football-analytics-platform, Hackathon-Insomnia-Rag-System, handwritten-digit-recognition" width="880" />
 
-<img src="assets/contrib.svg" alt="Contribution activity: 59 contributions in the last year" width="880" />
+<img src="assets/contrib.svg" alt="Contribution activity over the last 12 months, 53 weeks of real commit data" width="880" />
 
 <img src="assets/footer.svg" alt="mohameddtamerr.github.io" width="880" />
 
