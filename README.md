@@ -31,9 +31,9 @@
 
 <img src="assets/repos-header.svg" alt="Selected repositories" width="880" />
 
-<a href="https://github.com/MohameddTamerr/arabic-academic-plagiarism-detector"><img src="assets/card-01.svg" alt="arabic-academic-plagiarism-detector: offline Arabic academic plagiarism detector, Python" width="440" /></a><a href="https://github.com/MohameddTamerr/football-analytics-platform"><img src="assets/card-02.svg" alt="football-analytics-platform: end-to-end football analytics, Jupyter Notebook" width="440" /></a>
+<a href="https://github.com/MohameddTamerr/arabic-academic-plagiarism-detector"><img src="assets/card-01.svg" alt="arabic-academic-plagiarism-detector: offline Arabic academic plagiarism detector, Python" width="420" /></a><a href="https://github.com/MohameddTamerr/football-analytics-platform"><img src="assets/card-02.svg" alt="football-analytics-platform: end-to-end football analytics, Jupyter Notebook" width="420" /></a>
 
-<a href="https://github.com/MohameddTamerr/Hackathon-Insomnia-Rag-System-CREATIVEA-ODC-INSTANT-ITIDA"><img src="assets/card-03.svg" alt="Hackathon-Insomnia-Rag-System: Somnus clinical decision support, TypeScript" width="440" /></a><a href="https://github.com/MohameddTamerr/handwritten-digit-recognition"><img src="assets/card-04.svg" alt="handwritten-digit-recognition: MNIST digit recognition app, Python" width="440" /></a>
+<a href="https://github.com/MohameddTamerr/Hackathon-Insomnia-Rag-System-CREATIVEA-ODC-INSTANT-ITIDA"><img src="assets/card-03.svg" alt="Hackathon-Insomnia-Rag-System: Somnus clinical decision support, TypeScript" width="420" /></a><a href="https://github.com/MohameddTamerr/handwritten-digit-recognition"><img src="assets/card-04.svg" alt="handwritten-digit-recognition: MNIST digit recognition app, Python" width="420" /></a>
 
 <img src="assets/contrib-2026-12.svg" alt="Contribution activity over the last 12 months, 53 weeks of real commit data" width="880" />
 
