@@ -5,6 +5,7 @@ Regenerates exactly two files:
 
   assets/pixel-room.svg   the wall clock, the window (day or night) and the cat
   assets/pixel-hud.svg    contributions / repositories / stars / followers
+  assets/pixel-about.svg  the followers and repositories on the About line
 
 The drawings stay the source of truth: the room is read from disk and only the
 parts that move are rewritten, so the pixel art itself is never touched. The
@@ -36,6 +37,7 @@ CAIRO = ZoneInfo("Africa/Cairo")
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 ROOM = ASSETS / "pixel-room.svg"
 HUD = ASSETS / "pixel-hud.svg"
+ABOUT = ASSETS / "pixel-about.svg"
 
 # Day is real daylight in Cairo: the cat is up and the window shows the sun
 # from sunrise to sunset, and sleeps the rest of the night.
@@ -246,6 +248,29 @@ def render_hud(stats: dict) -> str:
 
 
 # --------------------------------------------------------------------------
+# the About line under the name
+# --------------------------------------------------------------------------
+
+ABOUT_LINE_RE = re.compile(
+    r'(<text x="20\.0" y="134\.0"[^>]*>)([^<]*)(</text>)'
+)
+
+
+def patch_about(text: str, stats: dict) -> str:
+    followers = stats["followers"]
+    repos = stats["repositories"]
+    line = (
+        f"Cairo, Egypt  |  @mohameddtamerr  ·  {followers} "
+        f"{'follower' if followers == 1 else 'followers'}  ·  {repos} "
+        f"{'repository' if repos == 1 else 'repositories'}"
+    )
+    new, n = ABOUT_LINE_RE.subn(lambda m: m.group(1) + line + m.group(3), text)
+    if n == 0:
+        raise SystemExit("pixel-about.svg: could not find the About line; the art changed, refusing to guess")
+    return new
+
+
+# --------------------------------------------------------------------------
 # the room: clock hands, window, cat
 # --------------------------------------------------------------------------
 
@@ -386,7 +411,8 @@ def main() -> int:
     room_text = patch_room(ROOM.read_text(encoding="utf-8"), now, is_day)
     ROOM.write_text(room_text, encoding="utf-8")
     HUD.write_text(render_hud(stats), encoding="utf-8")
-    print(f"wrote {ROOM.name} and {HUD.name}")
+    ABOUT.write_text(patch_about(ABOUT.read_text(encoding="utf-8"), stats), encoding="utf-8")
+    print(f"wrote {ROOM.name}, {HUD.name} and {ABOUT.name}")
     return 0
 
 
