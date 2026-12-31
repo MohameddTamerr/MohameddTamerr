@@ -6,6 +6,7 @@ Regenerates exactly two files:
   assets/pixel-room.svg   the wall clock, the window (day or night) and the cat
   assets/pixel-hud.svg    contributions / repositories / stars / followers
   assets/pixel-about.svg  the followers and repositories on the About line
+  assets/pixel-log.svg    the activity panel: totals, streaks and the year grid
 
 The drawings stay the source of truth: the room is read from disk and only the
 parts that move are rewritten, so the pixel art itself is never touched. The
@@ -28,7 +29,7 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -38,6 +39,7 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 ROOM = ASSETS / "pixel-room.svg"
 HUD = ASSETS / "pixel-hud.svg"
 ABOUT = ASSETS / "pixel-about.svg"
+LOG = ASSETS / "pixel-log.svg"
 
 # Day is real daylight in Cairo: the cat is up and the window shows the sun
 # from sunrise to sunset, and sleeps the rest of the night.
@@ -126,23 +128,52 @@ def _contributions_graphql(token: str) -> int:
     return int(out["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"])
 
 
-def _contributions_scrape() -> int:
-    """Fallback with no token: sum the tooltips on the public contribution page."""
+DAY_RE = re.compile(r'<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"')
+DAY_ID_RE = re.compile(r'<td[^>]*data-date="([\d-]+)"[^>]*id="([^"]+)"')
+TIP_RE = re.compile(r'<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)</tool-tip>')
+
+
+def fetch_calendar() -> list[dict]:
+    """Every day of the public contribution calendar: date, level and count."""
     req = urllib.request.Request(
         f"https://github.com/users/{LOGIN}/contributions",
         headers={"User-Agent": "Mozilla/5.0"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
         html = r.read().decode("utf-8", "replace")
-    tips = re.findall(r"<tool-tip[^>]*>([^<]*)</tool-tip>", html)
-    if not tips:
-        raise RuntimeError("contribution page had no day cells; refusing to write a made-up number")
-    total = 0
-    for tip in tips:
-        m = re.match(r"\s*([\d,]+)\s+contribution", tip)
-        if m:
-            total += int(m.group(1).replace(",", ""))
-    return total
+
+    date_of_id = {m.group(2): m.group(1) for m in DAY_ID_RE.finditer(html)}
+    count_of_id = {}
+    for m in TIP_RE.finditer(html):
+        hit = re.match(r"\s*([\d,]+)\s+contribution", m.group(2))
+        if hit:
+            count_of_id[m.group(1)] = int(hit.group(1).replace(",", ""))
+
+    days = {}
+    for m in DAY_RE.finditer(html):
+        days[m.group(1)] = {"date": m.group(1), "level": int(m.group(2))}
+    if not days:
+        raise RuntimeError("contribution page had no day cells; refusing to write made-up numbers")
+    for day_id, date in date_of_id.items():
+        if date in days:
+            days[date]["count"] = count_of_id.get(day_id, 0)
+    for day in days.values():
+        day.setdefault("count", 0)
+    return sorted(days.values(), key=lambda d: d["date"])
+
+
+def streaks(days: list[dict]) -> tuple[int, int]:
+    """Longest run of days with a contribution, and the run ending today."""
+    longest = run = 0
+    for day in days:
+        run = run + 1 if day["count"] else 0
+        longest = max(longest, run)
+    current = 0
+    for day in reversed(days):
+        if not day["count"]:
+            break
+        current += 1
+    return longest, current
 
 
 def fetch_stats(token: str | None) -> dict:
@@ -161,20 +192,25 @@ def fetch_stats(token: str | None) -> dict:
             break
         page += 1
 
-    contributions = None
+    days = fetch_calendar()
+    contributions = sum(d["count"] for d in days)
     if token:
         try:
-            contributions = _contributions_graphql(token)
-        except Exception as exc:  # noqa: BLE001 - fall back to the public page
-            print(f"GraphQL contributions failed ({exc}); scraping instead", file=sys.stderr)
-    if contributions is None:
-        contributions = _contributions_scrape()
+            api_total = _contributions_graphql(token)
+            if api_total != contributions:
+                print(
+                    f"note: API total {api_total} vs calendar total {contributions}; using the calendar",
+                    file=sys.stderr,
+                )
+        except Exception as exc:  # noqa: BLE001 - the calendar already gave us the number
+            print(f"GraphQL contributions failed ({exc}); using the calendar", file=sys.stderr)
 
     return {
         "contributions": contributions,
         "repositories": int(user["public_repos"]),
         "stars": stars,
         "followers": int(user["followers"]),
+        "days": days,
     }
 
 
@@ -207,13 +243,13 @@ LABEL_ATTRS = (
 )
 
 
-def digits_group(value: int, x0: float) -> str:
-    """One <g> of pixel digits, horizontal runs merged exactly like before."""
+def digit_rects(value: int, x0: float, top: float, cell: int, advance: int, height: str) -> str:
+    """The pixel digits of a number, horizontal runs merged exactly like the art."""
     parts = []
     for i, ch in enumerate(str(value)):
-        gx = x0 + i * ADVANCE
+        gx = x0 + i * advance
         for row, line in enumerate(GLYPHS[ch]):
-            gy = TOP + row * CELL
+            gy = top + row * cell
             run_start = None
             for col in range(len(line) + 1):
                 on = col < len(line) and line[col] == "#"
@@ -221,11 +257,16 @@ def digits_group(value: int, x0: float) -> str:
                     run_start = col
                 elif not on and run_start is not None:
                     parts.append(
-                        f'<rect x="{gx + run_start * CELL:.1f}" y="{gy:.1f}" '
-                        f'width="{(col - run_start) * CELL:.1f}" height="4"/>'
+                        f'<rect x="{gx + run_start * cell:.1f}" y="{gy:.1f}" '
+                        f'width="{(col - run_start) * cell:.1f}" height="{height}"/>'
                     )
                     run_start = None
-    return '<g fill="#e8eefc">' + "".join(parts) + "</g>"
+    return "".join(parts)
+
+
+def digits_group(value: int, x0: float) -> str:
+    """One <g> of pixel digits for the stats bar."""
+    return '<g fill="#e8eefc">' + digit_rects(value, x0, TOP, CELL, ADVANCE, "4") + "</g>"
 
 
 def render_hud(stats: dict) -> str:
@@ -268,6 +309,89 @@ def patch_about(text: str, stats: dict) -> str:
     if n == 0:
         raise SystemExit("pixel-about.svg: could not find the About line; the art changed, refusing to guess")
     return new
+
+
+# --------------------------------------------------------------------------
+# the activity panel: totals, streaks and the year grid
+# --------------------------------------------------------------------------
+
+LOG_CELL = 2
+LOG_ADVANCE = 12
+LOG_X = 582.0
+LOG_TOPS = (48.0, 78.0, 108.0)          # this year, longest streak, current streak
+GRID_X, GRID_Y, GRID_STEP, GRID_SIZE = 22.0, 52.0, 6.7, 5
+LEVEL_FILL = {
+    0: "#141b28",
+    1: "#1f4a33",
+    2: "#2b7a4b",
+    3: "#41b06a",
+    4: "#5ee08a",
+}
+NUMBER_GROUP_RE = re.compile(r'<g fill="#5ee08a">((?:<rect[^>]*/>)*)</g>')
+GRID_CELL_RE = re.compile(
+    r'<rect x="[\d.]+" y="[\d.]+" width="5" height="5" fill="#[0-9a-fA-F]{6}"/>\n?'
+)
+
+
+def render_log(text: str, stats: dict) -> str:
+    total = stats["contributions"]
+    longest, current = streaks(stats["days"])
+    spoken = f"Contribution activity: {total} contributions this year, longest streak {longest} days"
+
+    text = re.sub(r'(<svg[^>]*aria-label=")[^"]*(")', lambda m: m.group(1) + spoken + m.group(2), text, count=1)
+    text = re.sub(r"(<title>)[^<]*(</title>)", lambda m: m.group(1) + spoken + m.group(2), text, count=1)
+
+    values = {LOG_TOPS[0]: total, LOG_TOPS[1]: longest, LOG_TOPS[2]: current}
+
+    def swap_number(m):
+        body = m.group(1)
+        ys = [float(y) for y in re.findall(r'<rect x="[\d.]+" y="([\d.]+)"', body)]
+        if not ys:
+            return m.group(0)
+        top = min(ys)
+        if top not in values:
+            return m.group(0)
+        value = values[top]
+        # keep the number clear of the unit word to its right: a three-digit
+        # total would otherwise run into "contributions"
+        right_limit = 604.0 if top == LOG_TOPS[0] else 600.0
+        width = len(str(value)) * LOG_ADVANCE - 2
+        x0 = min(LOG_X, right_limit - width)
+        return '<g fill="#5ee08a">' + digit_rects(value, x0, top, LOG_CELL, LOG_ADVANCE, "2") + "</g>"
+
+    text, numbers = NUMBER_GROUP_RE.subn(swap_number, text)
+    if numbers < 3:
+        raise SystemExit("pixel-log.svg: could not find the three numbers; refusing to guess")
+
+    grid = build_grid(stats["days"])
+    seen = {"done": False}
+
+    def swap_grid(m):
+        if seen["done"]:
+            return ""
+        seen["done"] = True
+        return grid
+
+    text, cells = GRID_CELL_RE.subn(swap_grid, text)
+    if not seen["done"] or cells < 300:
+        raise SystemExit("pixel-log.svg: could not find the year grid; refusing to guess")
+    return text
+
+
+def build_grid(days: list[dict]) -> str:
+    """The 53-week grid, Sunday on the top row, the same cells in the same four colours."""
+    first = date.fromisoformat(days[0]["date"])
+    week_start = first - timedelta(days=(first.weekday() + 1) % 7)
+    out = []
+    for day in days:
+        d = date.fromisoformat(day["date"])
+        col = (d - week_start).days // 7
+        row = (d.weekday() + 1) % 7
+        x = GRID_X + col * GRID_STEP
+        y = GRID_Y + row * GRID_STEP
+        fill = LEVEL_FILL.get(day["level"], LEVEL_FILL[0])
+        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="5" height="5" fill="{fill}"/>\n')
+    return "".join(out)
 
 
 # --------------------------------------------------------------------------
@@ -412,7 +536,8 @@ def main() -> int:
     ROOM.write_text(room_text, encoding="utf-8")
     HUD.write_text(render_hud(stats), encoding="utf-8")
     ABOUT.write_text(patch_about(ABOUT.read_text(encoding="utf-8"), stats), encoding="utf-8")
-    print(f"wrote {ROOM.name}, {HUD.name} and {ABOUT.name}")
+    LOG.write_text(render_log(LOG.read_text(encoding="utf-8"), stats), encoding="utf-8")
+    print(f"wrote {ROOM.name}, {HUD.name}, {ABOUT.name} and {LOG.name}")
     return 0
 
 
