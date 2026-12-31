@@ -1,0 +1,49 @@
+name: Refresh profile art
+
+# Keeps the pixel room and the stats bar honest: the clock shows the real time
+# in Cairo, the window and the cat follow day and night, and the four numbers
+# come from GitHub itself instead of being baked in once.
+#
+# Every 6 hours, as agreed. GitHub can start scheduled runs a little late; that
+# only shifts the clock on the wall by minutes.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile-art
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate the room and the stats bar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/render_profile.py
+
+      - name: Commit under his own name if anything changed
+        run: |
+          if git diff --quiet -- assets/pixel-room.svg assets/pixel-hud.svg; then
+            echo "Nothing changed; no commit."
+            exit 0
+          fi
+          git config user.name "Mohamed Tamer"
+          git config user.email "127758676+MohameddTamerr@users.noreply.github.com"
+          git add assets/pixel-room.svg assets/pixel-hud.svg
+          git commit -m "Refresh profile art"
+          git push
